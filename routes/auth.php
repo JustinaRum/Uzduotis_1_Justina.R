@@ -57,3 +57,26 @@ Route::middleware('auth')->group(function () {
     Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])
         ->name('logout');
 });
+
+Route::middleware(['auth'])->group(function () {
+
+    // visi prisijungę gali peržiūrėti
+    Route::get('/cars', [CarController::class, 'index']);
+    Route::get('/owners', [OwnerController::class, 'index']);
+
+    // tik admin gali redaguoti
+    Route::middleware(['admin'])->group(function () {
+
+        Route::get('/cars/create', [CarController::class, 'create']);
+        Route::post('/cars', [CarController::class, 'store']);
+        Route::get('/cars/{car}/edit', [CarController::class, 'edit']);
+        Route::put('/cars/{car}', [CarController::class, 'update']);
+        Route::delete('/cars/{car}', [CarController::class, 'destroy']);
+
+        Route::get('/owners/create', [OwnerController::class, 'create']);
+        Route::post('/owners', [OwnerController::class, 'store']);
+        Route::get('/owners/{owner}/edit', [OwnerController::class, 'edit']);
+        Route::put('/owners/{owner}', [OwnerController::class, 'update']);
+        Route::delete('/owners/{owner}', [OwnerController::class, 'destroy']);
+    });
+});

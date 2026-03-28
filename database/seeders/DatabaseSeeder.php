@@ -19,3 +19,16 @@ class DatabaseSeeder extends Seeder
             });
     }
 }
+User::create([
+    'name' => 'Administratorius',
+    'email' => 'admin@test.lt',
+    'password' => bcrypt('12345678'),
+    'role' => 'admin',
+]);
+
+User::create([
+    'name' => 'Peržiūros vartotojas',
+    'email' => 'viewer@test.lt',
+    'password' => bcrypt('12345678'),
+    'role' => 'viewer',
+]);
